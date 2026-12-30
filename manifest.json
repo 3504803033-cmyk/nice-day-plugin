@@ -1,0 +1,9 @@
+{
+  "id": "nice-day",
+  "name": "Nice Day",
+  "version": "1.0.0",
+  "minAppVersion": "1.8.0",
+  "description": "Track daily fitness, language learning, medical study, mood, shifts, and cycle records with weekly, monthly, and yearly reviews.",
+  "author": "Evan",
+  "isDesktopOnly": false
+}

@@ -1,0 +1,26 @@
+{
+  "name": "nice-day",
+  "version": "1.0.0",
+  "description": "Track daily fitness, language learning, medical study, mood, shifts, and cycle records with weekly, monthly, and yearly reviews.",
+  "main": "main.js",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "tsc --noEmit && node esbuild.config.mjs production",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "obsidian",
+    "plugin",
+    "habit-tracker",
+    "check-in",
+    "journal",
+    "health"
+  ],
+  "author": "Evan",
+  "license": "MIT",
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "obsidian": "latest",
+    "typescript": "^5.9.0"
+  }
+}
