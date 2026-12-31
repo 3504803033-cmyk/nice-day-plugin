@@ -67,7 +67,7 @@ import {
   ViewMode,
   WeightEntry,
 } from "./types";
-import { autoGrowTextarea, clampText, debounce, escapeHtml as e, icon, truncate } from "./ui";
+import { autoGrowTextarea, clampText, debounce, escapeHtml as e, icon, setHtml, truncate } from "./ui";
 import type NiceDayPlugin from "./main";
 
 export const VIEW_TYPE_NICE_DAY = "nice-day-view";
@@ -198,7 +198,7 @@ export class NiceDayView extends ItemView {
   private render(preserveScroll = false): void {
     this.captureOpenPoints();
     const scrollTop = preserveScroll ? this.contentEl.scrollTop : 0;
-    this.contentEl.innerHTML = this.buildHtml();
+    setHtml(this.contentEl, this.buildHtml());
     this.contentEl.scrollTop = scrollTop;
     this.afterRender(preserveScroll);
   }
@@ -1123,7 +1123,7 @@ export class NiceDayView extends ItemView {
     }
     const measured = Math.floor(chartEl.clientWidth || 0);
     const width = Math.max(280, measured || 620);
-    chartEl.innerHTML = this.buildWeightChart(width);
+    setHtml(chartEl, this.buildWeightChart(width));
     this.lastChartWidth = width;
 
     if (this.observedChartEl !== chartEl) {
@@ -1789,7 +1789,7 @@ export class NiceDayView extends ItemView {
     const progressEl = this.contentEl.querySelector<HTMLElement>(".nd-study-progress");
     if (progressEl) progressEl.textContent = `已学 ${count}/${plan.points.length}`;
     const bar = this.contentEl.querySelector<HTMLElement>(".nd-study-progress-wrap .nd-progress-bar i");
-    if (bar) (bar as HTMLElement).style.width = `${plan.points.length ? Math.round((count / plan.points.length) * 100) : 0}%`;
+    if (bar) bar.setCssProps({ width: `${plan.points.length ? Math.round((count / plan.points.length) * 100) : 0}%` });
   }
 
   private updateStudyPointDom(date: string): void {
@@ -1802,7 +1802,7 @@ export class NiceDayView extends ItemView {
     const btn = detail.querySelector<HTMLElement>(".nd-point-toggle");
     if (btn) {
       btn.classList.toggle("is-done", done);
-      btn.innerHTML = done ? `${icon("check", 14)} 已学习` : "标记已学习";
+      setHtml(btn, done ? `${icon("check", 14)} 已学习` : "标记已学习");
     }
   }
 

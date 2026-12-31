@@ -28,8 +28,8 @@ export default class NiceDayPlugin extends Plugin {
     });
 
     this.addCommand({
-      id: "open-nice-day",
-      name: "打开 Nice Day 打卡页",
+      id: "open-dashboard",
+      name: "打开打卡页",
       callback: () => {
         void this.activateView();
       },
@@ -123,7 +123,7 @@ class NiceDaySettingTab extends PluginSettingTab {
     containerEl.empty();
     containerEl.addClass("nd-settings");
 
-    containerEl.createEl("h2", { text: "Nice Day 设置" });
+    new Setting(containerEl).setName("Nice Day 设置").setHeading();
 
     new Setting(containerEl)
       .setName("打开 Obsidian 时自动显示打卡页")
@@ -149,7 +149,7 @@ class NiceDaySettingTab extends PluginSettingTab {
       );
 
     const section = containerEl.createDiv({ cls: "nd-settings-section" });
-    section.createEl("h3", { text: "关于数据与提醒" });
+    new Setting(section).setName("关于数据与提醒").setHeading();
     section.createEl("p", {
       text: "打卡、体重、经期和周/月总结都保存在本插件的 data.json 中，不会上传到网络。周日和每月最后一天打开 Obsidian 时会弹出一次温和提醒；当天再次打开不会重复提醒。",
     });

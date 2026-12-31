@@ -1660,10 +1660,18 @@ function icon(name, size = 20, className = "") {
   return `<svg class="nd-svg ${className}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
 }
 function autoGrowTextarea(el) {
-  el.style.height = "auto";
+  el.setCssProps({ height: "auto" });
   const max = 280;
-  el.style.height = `${Math.min(el.scrollHeight, max)}px`;
-  el.style.overflowY = el.scrollHeight > max ? "auto" : "hidden";
+  const height = Math.min(el.scrollHeight, max);
+  el.setCssProps({
+    height: `${height}px`,
+    "overflow-y": el.scrollHeight > max ? "auto" : "hidden"
+  });
+}
+function setHtml(el, html) {
+  const parsed = new DOMParser().parseFromString(html, "text/html");
+  const nodes = Array.from(parsed.body.childNodes).map((node) => document.importNode(node, true));
+  el.replaceChildren(...nodes);
 }
 function clampText(text, max) {
   return text.length > max ? text.slice(0, max) : text;
@@ -1781,7 +1789,7 @@ var NiceDayView = class extends import_obsidian.ItemView {
   render(preserveScroll = false) {
     this.captureOpenPoints();
     const scrollTop = preserveScroll ? this.contentEl.scrollTop : 0;
-    this.contentEl.innerHTML = this.buildHtml();
+    setHtml(this.contentEl, this.buildHtml());
     this.contentEl.scrollTop = scrollTop;
     this.afterRender(preserveScroll);
   }
@@ -2569,7 +2577,7 @@ var NiceDayView = class extends import_obsidian.ItemView {
     }
     const measured = Math.floor(chartEl.clientWidth || 0);
     const width = Math.max(280, measured || 620);
-    chartEl.innerHTML = this.buildWeightChart(width);
+    setHtml(chartEl, this.buildWeightChart(width));
     this.lastChartWidth = width;
     if (this.observedChartEl !== chartEl) {
       (_b = this.resizeObserver) == null ? void 0 : _b.disconnect();
@@ -3194,7 +3202,7 @@ ${generated}` : generated;
     const progressEl = this.contentEl.querySelector(".nd-study-progress");
     if (progressEl) progressEl.textContent = `\u5DF2\u5B66 ${count}/${plan.points.length}`;
     const bar = this.contentEl.querySelector(".nd-study-progress-wrap .nd-progress-bar i");
-    if (bar) bar.style.width = `${plan.points.length ? Math.round(count / plan.points.length * 100) : 0}%`;
+    if (bar) bar.setCssProps({ width: `${plan.points.length ? Math.round(count / plan.points.length * 100) : 0}%` });
   }
   updateStudyPointDom(date) {
     const detail = this.contentEl.querySelector(`.nd-point[data-date="${date}"]`);
@@ -3206,7 +3214,7 @@ ${generated}` : generated;
     const btn = detail.querySelector(".nd-point-toggle");
     if (btn) {
       btn.classList.toggle("is-done", done);
-      btn.innerHTML = done ? `${icon("check", 14)} \u5DF2\u5B66\u4E60` : "\u6807\u8BB0\u5DF2\u5B66\u4E60";
+      setHtml(btn, done ? `${icon("check", 14)} \u5DF2\u5B66\u4E60` : "\u6807\u8BB0\u5DF2\u5B66\u4E60");
     }
   }
   updateStudyMoreDom() {
@@ -3297,8 +3305,8 @@ var NiceDayPlugin = class extends import_obsidian2.Plugin {
       void this.activateView();
     });
     this.addCommand({
-      id: "open-nice-day",
-      name: "\u6253\u5F00 Nice Day \u6253\u5361\u9875",
+      id: "open-dashboard",
+      name: "\u6253\u5F00\u6253\u5361\u9875",
       callback: () => {
         void this.activateView();
       }
@@ -3376,7 +3384,7 @@ var NiceDaySettingTab = class extends import_obsidian2.PluginSettingTab {
     const { containerEl } = this;
     containerEl.empty();
     containerEl.addClass("nd-settings");
-    containerEl.createEl("h2", { text: "Nice Day \u8BBE\u7F6E" });
+    new import_obsidian2.Setting(containerEl).setName("Nice Day \u8BBE\u7F6E").setHeading();
     new import_obsidian2.Setting(containerEl).setName("\u6253\u5F00 Obsidian \u65F6\u81EA\u52A8\u663E\u793A\u6253\u5361\u9875").setDesc("\u9ED8\u8BA4\u5F00\u542F\u3002\u5173\u95ED\u540E\uFF0C\u53EF\u4EE5\u70B9\u51FB\u5DE6\u4FA7\u680F\u7684\u65E5\u5386\u56FE\u6807\uFF0C\u6216\u5728\u547D\u4EE4\u9762\u677F\u641C\u7D22\u300CNice Day\u300D\u6253\u5F00\u6253\u5361\u9875\u3002").addToggle(
       (toggle) => toggle.setValue(this.plugin.data.settings.autoOpen).onChange(async (value) => {
         this.plugin.data.settings.autoOpen = value;
@@ -3390,7 +3398,7 @@ var NiceDaySettingTab = class extends import_obsidian2.PluginSettingTab {
       })
     );
     const section = containerEl.createDiv({ cls: "nd-settings-section" });
-    section.createEl("h3", { text: "\u5173\u4E8E\u6570\u636E\u4E0E\u63D0\u9192" });
+    new import_obsidian2.Setting(section).setName("\u5173\u4E8E\u6570\u636E\u4E0E\u63D0\u9192").setHeading();
     section.createEl("p", {
       text: "\u6253\u5361\u3001\u4F53\u91CD\u3001\u7ECF\u671F\u548C\u5468/\u6708\u603B\u7ED3\u90FD\u4FDD\u5B58\u5728\u672C\u63D2\u4EF6\u7684 data.json \u4E2D\uFF0C\u4E0D\u4F1A\u4E0A\u4F20\u5230\u7F51\u7EDC\u3002\u5468\u65E5\u548C\u6BCF\u6708\u6700\u540E\u4E00\u5929\u6253\u5F00 Obsidian \u65F6\u4F1A\u5F39\u51FA\u4E00\u6B21\u6E29\u548C\u63D0\u9192\uFF1B\u5F53\u5929\u518D\u6B21\u6253\u5F00\u4E0D\u4F1A\u91CD\u590D\u63D0\u9192\u3002"
     });
