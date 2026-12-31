@@ -886,6 +886,7 @@
 .nd-textarea {
   display: block;
   width: 100%;
+  height: var(--nd-textarea-height, auto);
   min-height: 86px;
   padding: 12px 14px;
   border-radius: 14px;
@@ -894,6 +895,7 @@
   color: #222b61;
   font-size: 14px;
   line-height: 1.65;
+  overflow-y: var(--nd-textarea-overflow-y, hidden);
   resize: none;
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;

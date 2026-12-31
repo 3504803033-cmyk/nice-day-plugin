@@ -70,12 +70,12 @@ export function debounce<T extends (...args: any[]) => any>(fn: T, wait = 200): 
 }
 
 export function autoGrowTextarea(el: HTMLTextAreaElement): void {
-  el.setCssProps({ height: "auto" });
+  el.setCssProps({ "--nd-textarea-height": "auto" });
   const max = 280;
   const height = Math.min(el.scrollHeight, max);
   el.setCssProps({
-    height: `${height}px`,
-    "overflow-y": el.scrollHeight > max ? "auto" : "hidden",
+    "--nd-textarea-height": `${height}px`,
+    "--nd-textarea-overflow-y": el.scrollHeight > max ? "auto" : "hidden",
   });
 }
 

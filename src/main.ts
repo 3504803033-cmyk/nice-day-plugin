@@ -123,7 +123,7 @@ class NiceDaySettingTab extends PluginSettingTab {
     containerEl.empty();
     containerEl.addClass("nd-settings");
 
-    new Setting(containerEl).setName("Nice Day 设置").setHeading();
+    new Setting(containerEl).setName("设置").setHeading();
 
     new Setting(containerEl)
       .setName("打开 Obsidian 时自动显示打卡页")

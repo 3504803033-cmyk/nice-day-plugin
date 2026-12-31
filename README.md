@@ -70,7 +70,7 @@ Source layout:
 - `src/store.ts` — data normalization, period/statistics/review calculations
 - `src/date.ts`, `src/types.ts`, `src/ui.ts` — date helpers, types, icon/HTML helpers
 
-Release assets: `main.js`, `manifest.json`, `styles.css` (attached to the GitHub release tagged `1.0.1`).
+Release assets: `main.js`, `manifest.json`, `styles.css` (attached to the GitHub release tagged `1.0.2`).
 
 ## Privacy
 

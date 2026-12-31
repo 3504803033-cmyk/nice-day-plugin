@@ -1660,12 +1660,12 @@ function icon(name, size = 20, className = "") {
   return `<svg class="nd-svg ${className}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
 }
 function autoGrowTextarea(el) {
-  el.setCssProps({ height: "auto" });
+  el.setCssProps({ "--nd-textarea-height": "auto" });
   const max = 280;
   const height = Math.min(el.scrollHeight, max);
   el.setCssProps({
-    height: `${height}px`,
-    "overflow-y": el.scrollHeight > max ? "auto" : "hidden"
+    "--nd-textarea-height": `${height}px`,
+    "--nd-textarea-overflow-y": el.scrollHeight > max ? "auto" : "hidden"
   });
 }
 function setHtml(el, html) {
@@ -3384,7 +3384,7 @@ var NiceDaySettingTab = class extends import_obsidian2.PluginSettingTab {
     const { containerEl } = this;
     containerEl.empty();
     containerEl.addClass("nd-settings");
-    new import_obsidian2.Setting(containerEl).setName("Nice Day \u8BBE\u7F6E").setHeading();
+    new import_obsidian2.Setting(containerEl).setName("\u8BBE\u7F6E").setHeading();
     new import_obsidian2.Setting(containerEl).setName("\u6253\u5F00 Obsidian \u65F6\u81EA\u52A8\u663E\u793A\u6253\u5361\u9875").setDesc("\u9ED8\u8BA4\u5F00\u542F\u3002\u5173\u95ED\u540E\uFF0C\u53EF\u4EE5\u70B9\u51FB\u5DE6\u4FA7\u680F\u7684\u65E5\u5386\u56FE\u6807\uFF0C\u6216\u5728\u547D\u4EE4\u9762\u677F\u641C\u7D22\u300CNice Day\u300D\u6253\u5F00\u6253\u5361\u9875\u3002").addToggle(
       (toggle) => toggle.setValue(this.plugin.data.settings.autoOpen).onChange(async (value) => {
         this.plugin.data.settings.autoOpen = value;

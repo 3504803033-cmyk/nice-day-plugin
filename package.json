@@ -1,6 +1,6 @@
 {
   "name": "nice-day",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Track daily fitness, language learning, medical study, mood, shifts, and cycle records with weekly, monthly, and yearly reviews.",
   "main": "main.js",
   "scripts": {
